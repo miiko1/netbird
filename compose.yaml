@@ -1,0 +1,49 @@
+name: netbird
+
+# Self-hosted NetBird on docker-ubuntu (192.168.1.21), dockhand git stack.
+# Combined server (management + signal + relay + embedded STUN) behind the
+# existing dockhand Caddy at netbird.miikonet.net (wildcard LE cert).
+#
+# Secrets come from the dockhand env store (materialized as .env.dockhand):
+#   NB_AUTH_SECRET           relay/signal shared secret (base64, no padding)
+#   NB_STORE_ENCRYPTION_KEY  sqlite datastore encryption key (base64, WITH padding)
+#   NB_SETUP_PAT_ENABLED     set "true" only for first-boot owner bootstrap
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "3"
+
+services:
+  dashboard:
+    # No semantic version tags are published for the dashboard image;
+    # "main" is the upstream-recommended rolling tag. Re-pull to upgrade.
+    image: netbirdio/dashboard:main
+    restart: unless-stopped
+    ports:
+      - "192.168.1.21:8080:80"
+    env_file:
+      - dashboard.env
+    logging: *logging
+
+  netbird-server:
+    image: netbirdio/netbird-server:0.85.2
+    restart: unless-stopped
+    ports:
+      # HTTP/gRPC (management + signal + relay) for Caddy via host LAN IP
+      - "192.168.1.21:8081:80"
+      # Embedded STUN — OPNsense DNat forwards WAN udp/3478 here
+      - "3478:3478/udp"
+    environment:
+      - NB_AUTH_SECRET=${NB_AUTH_SECRET}
+      - NB_STORE_ENCRYPTION_KEY=${NB_STORE_ENCRYPTION_KEY}
+      - NB_SETUP_PAT_ENABLED=${NB_SETUP_PAT_ENABLED:-false}
+    volumes:
+      - netbird_data:/var/lib/netbird
+      - ./config.yaml:/etc/netbird/config.yaml
+    command: ["--config", "/etc/netbird/config.yaml"]
+    logging: *logging
+
+volumes:
+  netbird_data:

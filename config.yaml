@@ -1,0 +1,23 @@
+# Combined NetBird server config (management + signal + relay + STUN).
+# Secrets are injected via environment (NB_AUTH_SECRET, NB_STORE_ENCRYPTION_KEY),
+# so this file is safe to keep in a public repo.
+server:
+  listenAddress: ":80"
+  exposedAddress: "https://netbird.miikonet.net"
+  stunPorts:
+    - 3478
+  logLevel: "info"
+  logFile: "console"
+  dataDir: "/var/lib/netbird"
+
+  auth:
+    issuer: "https://netbird.miikonet.net/oauth2"
+    signKeyRefreshEnabled: true
+    dashboardRedirectURIs:
+      - "https://netbird.miikonet.net/nb-auth"
+      - "https://netbird.miikonet.net/nb-silent-auth"
+    cliRedirectURIs:
+      - "http://localhost:53000/"
+
+  store:
+    engine: "sqlite"
