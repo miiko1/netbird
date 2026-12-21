@@ -22,7 +22,7 @@ services:
     image: netbirdio/dashboard:main
     restart: unless-stopped
     ports:
-      - "192.168.1.21:8080:80"
+      - "192.168.1.21:8090:80"
     env_file:
       - dashboard.env
     logging: *logging
@@ -32,7 +32,7 @@ services:
     restart: unless-stopped
     ports:
       # HTTP/gRPC (management + signal + relay) for Caddy via host LAN IP
-      - "192.168.1.21:8081:80"
+      - "192.168.1.21:8091:80"
       # Embedded STUN — OPNsense DNat forwards WAN udp/3478 here
       - "3478:3478/udp"
     environment:

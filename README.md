@@ -9,8 +9,8 @@ LAN resources. Primary use case: remote access to the local Radiance LLM API
 
 | Service | Image | Host ports (192.168.1.21) | Role |
 |---|---|---|---|
-| netbird-server | `netbirdio/netbird-server:0.85.2` | `8081/tcp` (mgmt+signal+relay HTTP/gRPC), `3478/udp` (embedded STUN) | Combined management server |
-| dashboard | `netbirdio/dashboard:main` | `8080/tcp` | Web UI (embedded Dex IdP) |
+| netbird-server | `netbirdio/netbird-server:0.85.2` | `8091/tcp` (mgmt+signal+relay HTTP/gRPC), `3478/udp` (embedded STUN) | Combined management server |
+| dashboard | `netbirdio/dashboard:main` | `8090/tcp` | Web UI (embedded Dex IdP) |
 
 State lives in the named volume `netbird_data` (`/var/lib/netbird`, SQLite store).
 
@@ -23,8 +23,8 @@ State lives in the named volume `netbird_data` (`/var/lib/netbird`, SQLite store
   **above** the bogon/private-network block rules so CGNAT clients (100.64/10)
   can connect.
 - Dockhand Caddy vhost routes `netbird.miikonet.net`: gRPC (`Content-Type:
-  application/grpc*`) and `/relay* /ws-proxy/* /api/* /oauth2/*` → `h2c://192.168.1.21:8081`,
-  everything else → `192.168.1.21:8080` (dashboard). TLS = existing wildcard LE cert.
+  application/grpc*`) and `/relay* /ws-proxy/* /api/* /oauth2/*` → `h2c://192.168.1.21:8091`,
+  everything else → `192.168.1.21:8090` (dashboard). TLS = existing wildcard LE cert.
 
 ## Secrets (dockhand env store → `.env.dockhand`)
 
