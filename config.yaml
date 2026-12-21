@@ -3,7 +3,7 @@
 # so this file is safe to keep in a public repo.
 server:
   listenAddress: ":80"
-  exposedAddress: "https://netbird.miikonet.net"
+  exposedAddress: "https://netbird.miikonet.net:443"
   stunPorts:
     - 3478
   logLevel: "info"
