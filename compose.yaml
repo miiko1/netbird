@@ -1,6 +1,6 @@
 name: netbird
 
-# Self-hosted NetBird on docker-ubuntu (192.168.1.21), dockhand git stack.
+# Self-hosted NetBird on docker-ubuntu (192.168.1.50), dockhand git stack.
 # Combined server (management + signal + relay + embedded STUN) behind the
 # existing dockhand Caddy at netbird.miikonet.net (wildcard LE cert).
 #
@@ -22,7 +22,7 @@ services:
     image: netbirdio/dashboard@sha256:4af46a95c7b66f1b3197af0392272d5cdac81d024e8d976630e0d25e5f98d116
     restart: unless-stopped
     ports:
-      - "192.168.1.21:8090:80"
+      - "192.168.1.50:8090:80"
     env_file:
       - dashboard.env
     logging: *logging
@@ -32,7 +32,7 @@ services:
     restart: unless-stopped
     ports:
       # HTTP/gRPC (management + signal + relay) for Caddy via host LAN IP
-      - "192.168.1.21:8091:80"
+      - "192.168.1.50:8091:80"
       # Embedded STUN — OPNsense DNat forwards WAN udp/3478 here
       - "3478:3478/udp"
     environment:
