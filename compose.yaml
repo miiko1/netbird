@@ -17,9 +17,9 @@ x-logging: &logging
 
 services:
   dashboard:
-    # No semantic version tags are published for the dashboard image;
-    # "main" is the upstream-recommended rolling tag. Re-pull to upgrade.
-    image: netbirdio/dashboard:main
+    # No semantic version tags are published for the dashboard image; pinned by
+    # digest (currently = upstream "main" @ 2026-12-23). Bump deliberately.
+    image: netbirdio/dashboard@sha256:4af46a95c7b66f1b3197af0392272d5cdac81d024e8d976630e0d25e5f98d116
     restart: unless-stopped
     ports:
       - "192.168.1.21:8090:80"
