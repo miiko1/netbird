@@ -25,6 +25,10 @@ services:
       - "192.168.1.50:8090:80"
     env_file:
       - .env.dockhand
+    environment:
+      # dockhand injects DB secret vars as process env; interpolate the one
+      # the dashboard needs (env_file only carries non-secrets).
+      - AUTH_CLIENT_SECRET=${AUTH_CLIENT_SECRET}
     logging: *logging
 
   netbird-server:
